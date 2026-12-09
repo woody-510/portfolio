@@ -27,6 +27,12 @@
       "live": true
     },
     {
+      "value": "{{live:youtube.views|}}",
+      "unit": "回",
+      "label": "YouTube「Woody Class」の総再生回数",
+      "live": true
+    },
+    {
       "value": "4",
       "unit": "本",
       "label": "BOOTHに出しているプラグイン（うち1本は無料）"
