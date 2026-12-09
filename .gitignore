@@ -1,0 +1,6 @@
+dist/
+node_modules/
+.env
+*.env
+.secrets*
+content/live.json
