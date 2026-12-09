@@ -1,0 +1,28 @@
+/* 紹介PDF用（dist/print/*.html を Edge で A4 の PDF にする） */
+@page { size: A4; margin: 14mm 14mm 16mm; }
+html, body.print { background: #fff; }
+body.print { font-size: 10pt; line-height: 1.75; color: var(--fg); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.print h1 { font-size: 22pt; margin: 4px 0 6px; }
+.print h2 { font-size: 13pt; margin: 18px 0 8px; break-after: avoid; }
+.print h3 { font-size: 11pt; margin: 14px 0 6px; break-after: avoid; }
+.print .meta { margin: 0 0 10px; }
+.p-name { margin: 0; font-size: 9pt; color: var(--sub); letter-spacing: .08em; border-bottom: 2px solid var(--acc); padding-bottom: 4px; }
+.p-cover { break-after: page; }
+.p-hero img { width: 100%; max-height: 86mm; object-fit: contain; background: #eef3fa; border-radius: 6px; display: block; }
+.p-hero .thumb, .p-hero picture { display: block; }
+.print .lead { font-size: 11pt; margin: 10px 0 12px; }
+.p-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+.p-spec { position: static; margin: 0; }
+.p-points { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.p-points h2 { margin-top: 0; }
+.p-points ul { margin: 0; padding-left: 1.1em; }
+.p-points li { margin: 0 0 6px; }
+.p-points li b { display: block; color: var(--acc); }
+.p-body { max-width: none; }
+.p-body p, .p-body li { orphans: 2; widows: 2; }
+.p-body .scene-figs, .p-body figure, .p-body .table, .p-body tr, .p-body .steps li { break-inside: avoid; }
+.p-body .scene-figs.n2, .p-body .scene-figs.n3 { grid-template-columns: repeat(3, 1fr); }
+.p-body .scene-figs.n2 { grid-template-columns: 1fr 1fr; }
+.p-body .scene-figs img { max-height: 60mm; object-fit: cover; }
+.p-body blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid var(--acc); background: #f7f5fa; }
+.p-foot { margin-top: 18px; font-size: 8pt; color: var(--sub); border-top: 1px solid var(--line); padding-top: 6px; }

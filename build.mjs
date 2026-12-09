@@ -144,7 +144,9 @@ const works = fs.readdirSync(path.join(SRC, "works"))
     for (const k of need) if (!data[k]) throw new Error(`${file}: 「${k}」がありません`);
     if (!KIND_CLASS[data.kind]) throw new Error(`${file}: kind は ${Object.keys(KIND_CLASS).join("／")} のどれかにしてください`);
     for (const e of data.entrances || []) if (!ENT[e]) throw new Error(`${file}: entrances の「${e}」は site.json にありません`);
-    return { slug: f.replace(/\.md$/, ""), ...data, entrances: data.entrances || [], points: data.points || {}, links: data.links || [], body, file };
+    const slug0 = f.replace(/\.md$/, "");
+    if (!data.pdf && fs.existsSync(path.join(ROOT, "pdf", slug0 + ".pdf"))) data.pdf = `pdf/${slug0}.pdf`;
+    return { slug: slug0, ...data, entrances: data.entrances || [], points: data.points || {}, links: data.links || [], body, file };
   })
   .filter(w => !(w.hidden === true || w.hidden === "true"))
   .sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title, "ja"));
@@ -283,6 +285,35 @@ function buildWork(w) {
   write(`works/${w.slug}.html`, page({ title: `${w.title}｜${site.name}`, current: "index.html", body, depth: 1, description: w.summary.replace(/【要確認】/g, "") }));
 }
 
+// ---------------------------------------------------------------- 紹介PDFのもと（pdf-src/作品.md があるときだけ）
+// dist/print/作品.html を作る。scripts/make-pdf.mjs が Edge でこれを PDF にして pdf/ に置く
+function buildPrint(w) {
+  const src = path.join(ROOT, "pdf-src", `${w.slug}.md`);
+  if (!fs.existsSync(src)) return;
+  const md = fs.readFileSync(src, "utf8");
+  const pts = Object.entries(w.points || {}).filter(([k]) => ENT[k]).map(([k, v]) => `<li><b>${esc(ENT[k].name)}</b>${inline(v)}</li>`).join("");
+  const html = `<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><title>${esc(w.title)}｜${esc(site.name)}</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Shippori+Mincho+B1:wght@600;800&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/print.css"></head>
+<body class="print">
+<section class="p-cover">
+  <p class="p-name">${esc(site.name)}　作品紹介</p>
+  <h1>${esc(w.title)}</h1>
+  <p class="meta"><span>${ym(w.date)}${w.dateNote ? esc(w.dateNote) : ""}</span><span>${esc(w.kind)}</span>${w.status ? `<span>${esc(w.status)}</span>` : ""}</p>
+  <div class="p-hero">${thumb(w, "../")}</div>
+  <p class="lead">${inline(w.summary)}</p>
+  <div class="p-cols">
+    <div class="side p-spec"><h2>技術の中身</h2>${specList(w)}</div>
+    ${pts ? `<div class="p-points"><h2>見どころ</h2><ul>${pts}</ul></div>` : ""}
+  </div>
+</section>
+<section class="prose p-body">${markdown(md, "../")}</section>
+<p class="p-foot">${esc(site.name)}　ポートフォリオ：https://woody-510.github.io/portfolio/</p>
+</body></html>`;
+  write(`print/${w.slug}.html`, html);
+}
+
 // ---------------------------------------------------------------- 年表
 function buildTimeline() {
   const items = [
@@ -358,7 +389,7 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 copyDir(path.join(ROOT, "assets"), path.join(OUT, "assets"));
 for (const dir of ["images", "pdf", "audio"]) if (fs.existsSync(path.join(ROOT, dir))) copyDir(path.join(ROOT, dir), path.join(OUT, dir));
-buildIndex(); works.forEach(buildWork); buildTimeline(); if (!site.hideMusic) buildMusic(); buildAI(); buildAbout();
+buildIndex(); works.forEach(buildWork); works.forEach(buildPrint); buildTimeline(); if (!site.hideMusic) buildMusic(); buildAI(); buildAbout();
 write("robots.txt", "User-agent: *\nAllow: /\n"); // 検索に出さないのは各ページの noindex で行う（robots.txt で止めると noindex が読まれないため）
 write(".nojekyll", "");
 
