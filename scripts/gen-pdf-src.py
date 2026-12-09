@@ -1,6 +1,11 @@
 # 作品ページの本文と、作品メモ・企画メモから、紹介PDFの元の文章（pdf-src/作品.md）を作る。
 # 使い方：python scripts/gen-pdf-src.py   （office-escape は手で書いたので作り直さない）
-import os, re, glob
+import os, re, glob, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from polite_map import MAP as POLITE
+def apply_polite(t):
+    for k in sorted(POLITE, key=len, reverse=True): t = t.replace('「' + k + '」', '「' + POLITE[k] + '」')
+    return t
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.dirname(HERE)
@@ -41,7 +46,7 @@ DROP = re.compile(r'不明|推測|要確認|本人に聞|未確認|わからな�
 NETA = {'haunted-spot','morning-news','online-briefing','ramen-video','tv-shopping','wedding-video','neta-douga'}
 NETA_DROP = re.compile(r'ワード|攻撃|ボケ|お前|笑|ネタ|悪口|天丼|オチ|大喜利|触れない間違い|崩|ふざけ|「|『|高橋|メッシ|日高屋|ちいかわ|ウソ|うそ|変な|割り込|わざと|おかしい|ずれ|ずら|まじめ|真面目|崩壊|脱線|花ではない|言葉の候補|候補を番号|過去の回|過去のワード|指定|寿司|化粧品|言葉も使う|いじ|コーンマヨ|スーパーカー')
 # サイトに出さない言葉（友人の名前など）。見つかったら止める
-NG = re.compile(r'佐太郎|よだし|大川|ゆうたろう|ゆたうろう|吉田|水沼|琉空|亮介|りょうすけ|佐野太郎')
+NG = re.compile(r'佐太郎|さたろう|よだし|大川|ゆうたろう|ゆたうろう|吉田|水沼|琉空|亮介|りょうすけ|佐野太郎')
 
 def clean(l):
     l = l.replace('本人', '自分').replace('このチャット', 'この制作').replace('チャット', 'やりとり')
@@ -76,6 +81,7 @@ for f in sorted(glob.glob(os.path.join(W, '*.md'))):
     md = body + '\n\n'
     if extra:
         md += '## 制作の記録（詳しく）\n\nAIとやりとりした記録から、流れ、決めたこと、指示の工夫、直したことをまとめた。\n\n' + '\n'.join(extra)
+    md = apply_polite(md)
     hit = NG.search(md)
     if hit: print('!! NG', slug, hit.group(0)); continue
     open(os.path.join(O, slug + '.md'), 'w', encoding='utf-8').write(md)

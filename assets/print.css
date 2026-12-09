@@ -26,3 +26,18 @@ body.print { font-size: 10pt; line-height: 1.75; color: var(--fg); -webkit-print
 .p-body .scene-figs img { max-height: 60mm; object-fit: cover; }
 .p-body blockquote { margin: 8px 0; padding: 6px 12px; border-left: 3px solid var(--acc); background: #f7f5fa; }
 .p-foot { margin-top: 18px; font-size: 8pt; color: var(--sub); border-top: 1px solid var(--line); padding-top: 6px; }
+
+/* まとめの1冊 */
+.digest .d-small { font-size: 8.5pt; color: var(--sub); }
+.digest .stats { margin: 10px 0; }
+.digest .d-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.digest .d-list { margin: 0; padding-left: 1.1em; }
+.digest .d-list li { margin: 0 0 5px; break-inside: avoid; }
+.digest .d-list li b { margin-right: .6em; color: var(--acc); }
+.digest .d-two { columns: 2; column-gap: 18px; }
+.digest table { font-size: 8.5pt; }
+.digest .d-works { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.digest .d-work { break-inside: avoid; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.digest .d-thumb img { width: 100%; height: 26mm; object-fit: cover; display: block; }
+.digest .d-wt { margin: 4px 6px 0; font-size: 8pt; font-weight: 700; line-height: 1.35; }
+.digest .d-wm { margin: 0 6px 5px; font-size: 7pt; color: var(--sub); }

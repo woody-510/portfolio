@@ -14,6 +14,7 @@ if (!EDGE) { console.error("Microsoft Edge が見つかりません"); process.e
 
 const only = process.argv[2];
 const slugs = fs.readdirSync(path.join(ROOT, "pdf-src")).filter(f => f.endsWith(".md")).map(f => f.replace(/\.md$/, "")).filter(s => !only || s === only);
+
 fs.mkdirSync(path.join(ROOT, "pdf"), { recursive: true });
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), "pdf-edge-"));
 for (const slug of slugs) {
@@ -22,5 +23,14 @@ for (const slug of slugs) {
   const out = path.join(ROOT, "pdf", `${slug}.pdf`);
   execFileSync(EDGE, ["--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--virtual-time-budget=8000", `--user-data-dir=${profile}`, `--print-to-pdf=${out}`, pathToFileURL(html).href], { stdio: "ignore" });
   console.log(`${slug}: ${(fs.statSync(out).size / 1024 / 1024).toFixed(1)}MB`);
+}
+// まとめの1冊
+if (!only || only === "digest") {
+  const html = path.join(ROOT, "dist", "print", "digest.html");
+  const out = path.join(ROOT, "pdf", "portfolio-digest.pdf");
+  if (fs.existsSync(html)) {
+    execFileSync(EDGE, ["--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--virtual-time-budget=8000", `--user-data-dir=${profile}`, `--print-to-pdf=${out}`, pathToFileURL(html).href], { stdio: "ignore" });
+    console.log(`digest: ${(fs.statSync(out).size / 1024 / 1024).toFixed(1)}MB`);
+  }
 }
 fs.rmSync(profile, { recursive: true, force: true });

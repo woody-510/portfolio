@@ -233,6 +233,7 @@ function buildIndex() {
   <h1>${esc(site.name)}</h1>
   <p>${inline(site.selfIntro)}</p>
   <p class="to-about"><a href="about.html">自己紹介を見る</a><span aria-hidden="true">→</span></p>
+  ${fs.existsSync(path.join(ROOT, "pdf", "portfolio-digest.pdf")) ? `<p class="digest-dl"><a class="btn btn-main" href="pdf/portfolio-digest.pdf">まとめPDFをダウンロード</a><span>自己紹介と作品の一覧を数ページにまとめたもの。あとから見返すときに</span></p>` : ""}
 </section>
 ${statsBand()}
 <section class="pick" aria-labelledby="pick-h">
@@ -314,6 +315,60 @@ function buildPrint(w) {
   write(`print/${w.slug}.html`, html);
 }
 
+// ---------------------------------------------------------------- まとめの1冊（ダイジェスト）
+// 自己紹介を中心に、趣味・できること・作品の一覧を数ページにまとめる。dist/print/digest.html → pdf/portfolio-digest.pdf
+function buildDigest() {
+  const a = site.about;
+  const li = arr => (arr || []).map(x => `<li><b>${esc(x.name)}</b>${x.note ? inline(x.note) : ""}</li>`).join("");
+  const skills = site.skills.map(k => `<tr><th>${esc(k.name)}</th><td>${esc(k.how.join("・"))}</td><td>${inline(k.note)}</td></tr>`).join("");
+  const cards = works.map(w => `<div class="d-work"><div class="d-thumb">${thumb(w, "../")}</div><p class="d-wt">${esc(w.title)}</p><p class="d-wm">${ym(w.date)}・${esc(w.kind)}</p></div>`).join("");
+  const stats = statsBand();
+  const pillars = site.aiPage.sections.map((s, i) => `<li><b>${i + 1}. ${esc(s.h)}</b>${inline(s.p)}</li>`).join("");
+  const html = `<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><title>${esc(site.name)}　ポートフォリオ（まとめ）</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Shippori+Mincho+B1:wght@600;800&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/print.css"></head>
+<body class="print digest">
+<section class="p-cover">
+  <p class="p-name">ポートフォリオ（まとめ）</p>
+  <h1>${esc(site.name)}</h1>
+  <p class="lead">${inline(site.selfIntro)}</p>
+  <p class="d-small">${esc(a.school)}　／　呼び名：${esc(a.alias)}　／　連絡先：${esc(site.email)}<br>サイト：https://woody-510.github.io/portfolio/　（作品ごとの詳しい紹介PDFも、サイトから落とせます）</p>
+  ${stats}
+  <h2>わたしについて</h2>
+  <p>${inline(a.story)}</p>
+  <div class="d-cols">
+    <div><h2>いいところ・弱いところ</h2><ul class="d-list">${li(a.personality)}</ul></div>
+    <div><h2>英語・資格・アルバイト</h2><ul class="d-list"><li><b>英語</b>${inline(a.english.note)}</li>${li(a.licenses)}<li><b>${esc(a.job.title)}</b>${inline(a.job.note)}</li></ul></div>
+  </div>
+</section>
+<section>
+  <h2>好きなもの</h2><ul class="d-list">${li(a.favorites)}</ul>
+  <h2>趣味</h2><ul class="d-list d-two">${li(a.hobbies)}</ul>
+</section>
+<section class="p-cover">
+  <h2>できること</h2>
+  <div class="table"><table><thead><tr><th>言語・道具</th><th>学び方</th><th>使ったもの</th></tr></thead><tbody>${skills}</tbody></table></div>
+  <h2>使っている道具</h2><ul class="d-list">${li(a.tools)}</ul>
+  <h2>使っているAI</h2><ul class="d-list">${li(a.ai)}</ul>
+</section>
+<section class="p-cover">
+  <h2>作ったもの（${works.length}作品）</h2>
+  <p class="d-small">ゲーム、アプリ、音楽ソフト、Webサービス、AIで作った動画など。くわしくはサイトの各ページと、作品ごとの紹介PDFをご覧ください。</p>
+  <div class="d-works">${cards}</div>
+</section>
+<section>
+  <h2>AIとの作り方</h2>
+  <p>${inline(site.aiPage.lead)}</p>
+  <ul class="d-list">${pillars}</ul>
+  <h2>作るときに気をつけていること</h2>
+  <ul class="d-list d-two">${li(a.craft)}</ul>
+</section>
+<p class="p-foot">${esc(site.name)}　ポートフォリオ：https://woody-510.github.io/portfolio/</p>
+</body></html>`;
+  write("print/digest.html", html);
+}
+
 // ---------------------------------------------------------------- 年表
 function buildTimeline() {
   const items = [
@@ -389,7 +444,7 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 copyDir(path.join(ROOT, "assets"), path.join(OUT, "assets"));
 for (const dir of ["images", "pdf", "audio"]) if (fs.existsSync(path.join(ROOT, dir))) copyDir(path.join(ROOT, dir), path.join(OUT, dir));
-buildIndex(); works.forEach(buildWork); works.forEach(buildPrint); buildTimeline(); if (!site.hideMusic) buildMusic(); buildAI(); buildAbout();
+buildIndex(); works.forEach(buildWork); works.forEach(buildPrint); buildDigest(); buildTimeline(); if (!site.hideMusic) buildMusic(); buildAI(); buildAbout();
 write("robots.txt", "User-agent: *\nAllow: /\n"); // 検索に出さないのは各ページの noindex で行う（robots.txt で止めると noindex が読まれないため）
 write(".nojekyll", "");
 
