@@ -4,7 +4,7 @@ kind: 映像
 date: 2026-11
 dateNote: （11月15日〜16日）
 status: 完成（回廊シネマで公開）
-entrances: [design, ai, hand]
+entrances: [design, ai]
 summary: AIで作った3D動画。社長とアシスタントが商品を紹介する、通販番組の形をとった約22分の3D動画。カメラの切り替え、実演、お客様の声、値段の表示、AIの声で歌うCMソングまで作った。
 tech: Three.js（スタジオと人物）/ HTML・CSS（値段の表示とカラオケ）/ Python・WORLD（声に歌わせる仕組み）/ Playwright（書き出し）/ ffmpeg / AivisSpeech
 lines: 約2,700行（台本 約800行を含む）
@@ -16,7 +16,6 @@ links:
 points:
   design: 赤と黄色のスタジオ、値段の表示、お客様の声のVTRなど、通販番組の画面の決まりごとをまねて作った。
   ai: 読み上げしかできない声のソフトに、1文字ずつ音の高さと長さを付け替える方法で歌わせた。歌詞は自分で書いた。
-  hand: CMソングの歌詞は自分で書き、AIが出した案にも手を加えた。
 ---
 ## どんなものか
 

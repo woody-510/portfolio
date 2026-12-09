@@ -380,7 +380,7 @@ function buildTimeline() {
   for (const it of items) (years[it.date.slice(0, 4)] ||= []).push(it);
   const body = `
 <section class="hello"><h1>年表</h1><p>高校入学から今まで。作品と、学んだこと、学校や趣味の出来事を時期の順に並べています。</p></section>
-<p class="legend"><span class="dot hand"></span>ほぼ自分の手で <span class="dot ai"></span>AIと一緒に <span class="dot study"></span>授業・独学 <span class="dot life"></span>学校・趣味・資格</p>
+<p class="legend"><span class="dot hand"></span>ほぼ自分の手で <span class="dot ai"></span>AIと一緒に <span class="dot study"></span>授業・独学 <span class="dot life"></span>学校・趣味・資格（作品ではない出来事）</p>
 <div class="tl">${Object.keys(years).sort().reverse().map(y => `
   <section class="year"><h2>${y}</h2><ol>${years[y].map(it => `
     <li class="${it.type}"><span class="mm">${it.when ? esc(it.when) : it.date.length > 4 ? `${it.date.slice(5, 7)}月` : ""}</span><div>${it.href ? `<a href="${it.href}"><b>${esc(it.title)}</b></a>` : `<b>${esc(it.title)}</b>`}<p>${inline(it.note || "")}</p></div></li>`).join("")}

@@ -198,8 +198,8 @@ tbody th { font-weight: 700; white-space: nowrap; }
 .year li::before { content: ""; position: absolute; left: -30px; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--acc); }
 .year li.hand::before { background: var(--acc); }
 .year li.study::before { border-style: dashed; }
-.year li.life::before { border-color: var(--sub); }
-.dot.life { border-color: var(--sub); }
+.year li.life::before { border-radius: 1px; width: 9px; height: 9px; left: -28px; top: 9px; transform: rotate(45deg); background: var(--sub); border-color: var(--sub); }
+.dot.life { border-radius: 1px; width: 9px; height: 9px; transform: rotate(45deg); background: var(--sub); border-color: var(--sub); margin: 0 6px 0 2px; }
 .mm { font-family: var(--f-num); font-size: .8rem; color: var(--sub); padding-top: 3px; }
 .year li a { color: var(--fg); }
 .year li p { margin: 2px 0 0; font-size: .86rem; color: var(--sub); }
