@@ -256,3 +256,10 @@ tbody th { font-weight: 700; white-space: nowrap; }
 .steps .step-d { display: block; font-size: .92em; color: var(--sub); }
 .digest-dl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 14px; }
 .digest-dl span { font-size: .85rem; color: var(--sub); }
+
+/* 自動で取り直している数字の印 */
+.live-dot { display: inline-block; width: .5em; height: .5em; border-radius: 50%; background: #2fa36b; margin-right: .35em; vertical-align: .1em; box-shadow: 0 0 0 0 rgba(47,163,107,.5); animation: live-pulse 2s infinite; }
+@keyframes live-pulse { 0% { box-shadow: 0 0 0 0 rgba(47,163,107,.45); } 70% { box-shadow: 0 0 0 6px rgba(47,163,107,0); } 100% { box-shadow: 0 0 0 0 rgba(47,163,107,0); } }
+@media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
+.live-tag { display: block; margin-top: 2px; font-style: normal; font-size: .72rem; color: #2fa36b; letter-spacing: .04em; }
+.live-note { font-size: .78rem; color: var(--sub); }

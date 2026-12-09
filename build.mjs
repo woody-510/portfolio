@@ -121,6 +121,7 @@ const LIVE_HAS = !!(LIVE.youtube || LIVE.github);
 if (LIVE.fetchedAt) {
   const d = new Date(new Date(LIVE.fetchedAt).getTime() + 9 * 3600e3); // 日本時間
   LIVE.date = `${d.getUTCFullYear()}年${d.getUTCMonth() + 1}月${d.getUTCDate()}日`;
+  LIVE.time = `${d.getUTCMonth() + 1}月${d.getUTCDate()}日 ${d.getUTCHours()}:${String(d.getUTCMinutes()).padStart(2, "0")}`;
 }
 function applyLive(text) {
   return text.replace(/\{\{live:([\w.]+)(?:\|([^|}]*))?(?:\|([^}]*))?\}\}/g, (m, p, fb = "", fmt) => {
@@ -215,12 +216,12 @@ function card(w) {
 // ---------------------------------------------------------------- トップ（作品）
 function liveNote(withGithub = false) {
   const names = [LIVE.youtube && "YouTube", withGithub && LIVE.github && "GitHub"].filter(Boolean);
-  return names.length && LIVE.date ? `<p class="live-note">${names.join(" と ")} の数字は${esc(LIVE.date)}時点（毎日自動で更新）</p>` : "";
+  return names.length && LIVE.date ? `<p class="live-note"><span class="live-dot" aria-hidden="true"></span>自動更新：印の付いた数字は、${names.join(" と ")} から毎朝自動で取り直しています（${esc(LIVE.time || LIVE.date)} 時点）</p>` : "";
 }
 function statsBand() {
   return `<div class="stats" role="list">${site.stats.filter(s => s.value !== "").map(s => {
     const v = s.value === "auto:works" ? String(works.length) : s.value;
-    return `<div role="listitem"><b>${esc(v)}<small>${esc(s.unit)}</small></b><span>${esc(s.label)}</span></div>`;
+    return `<div role="listitem"><b>${esc(v)}<small>${esc(s.unit)}</small></b><span>${esc(s.label)}${s.live && LIVE_HAS ? `<em class="live-tag"><span class="live-dot" aria-hidden="true"></span>自動更新</em>` : ""}</span></div>`;
   }).join("")}</div>${liveNote()}`;
 }
 function buildIndex() {
@@ -421,7 +422,7 @@ function buildAbout() {
   </dl>
 </section>
 <section class="block"><h2>わたしについて</h2><p>${inline(a.story || "")}</p></section>
-<section class="block wide"><h2>数字で見る自分</h2><div class="stats" role="list">${[...site.stats.map(s => ({ ...s, value: s.value === "auto:works" ? String(works.length) : s.value })), ...(a.numbers || [])].filter(n => n.value !== "").map(n => `<div role="listitem"><b>${esc(n.value)}<small>${esc(n.unit)}</small></b><span>${esc(n.label)}</span></div>`).join("")}</div>${liveNote(true)}</section>
+<section class="block wide"><h2>数字で見る自分</h2><div class="stats" role="list">${[...site.stats.map(s => ({ ...s, value: s.value === "auto:works" ? String(works.length) : s.value })), ...(a.numbers || [])].filter(n => n.value !== "").map(n => `<div role="listitem"><b>${esc(n.value)}<small>${esc(n.unit)}</small></b><span>${esc(n.label)}${n.live && LIVE_HAS ? `<em class="live-tag"><span class="live-dot" aria-hidden="true"></span>自動更新</em>` : ""}</span></div>`).join("")}</div>${liveNote(true)}</section>
 <section class="block"><h2>性格</h2>${items(a.personality)}</section>
 ${a.craft ? `<section class="block"><h2>作るときに気をつけていること</h2>${items(a.craft)}</section>` : ""}
 <section class="block"><h2>趣味</h2>${items(a.hobbies)}</section>

@@ -17,12 +17,14 @@
     {
       "value": "約430",
       "unit": "本",
-      "label": "YouTube用に作った動画（投稿済み{{live:youtube.videos|314}}本）"
+      "label": "YouTube用に作った動画（投稿済み{{live:youtube.videos|314}}本）",
+      "live": true
     },
     {
       "value": "{{live:youtube.subscribers|}}",
       "unit": "人",
-      "label": "YouTube「Woody Class」の登録者"
+      "label": "YouTube「Woody Class」の登録者",
+      "live": true
     },
     {
       "value": "4",
@@ -431,7 +433,8 @@
       {
         "value": "{{live:github.publicRepos|}}",
         "unit": "個",
-        "label": "GitHubで公開しているリポジトリ"
+        "label": "GitHubで公開しているリポジトリ",
+        "live": true
       }
     ],
     "personality": [
