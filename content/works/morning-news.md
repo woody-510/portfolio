@@ -1,11 +1,11 @@
 ---
-title: 朝のニュース番組
+title: 【AI動画】朝のニュース番組
 kind: 映像
 date: 2026-11
 dateNote: （11月17日〜18日）
 status: 完成（回廊シネマで公開）
 entrances: [design, ai]
-summary: 架空の朝の情報番組を3Dで作った約23分の動画。キャスター、気象予報士、ゲストが、ニュース、スポーツ、台風情報、誕生月占いまでを伝える。
+summary: AIで作った3D動画。架空の朝の情報番組を3Dで作った約23分の動画。キャスター、気象予報士、ゲストが、ニュース、スポーツ、台風情報、誕生月占いまでを伝える。
 tech: Three.js（スタジオと人物）/ HTML・CSS（テロップと画面の表示）/ Python（台本・声・音・字幕）/ Playwright（書き出し）/ ffmpeg / AivisSpeech（10人以上の声）
 count: 約23分・3Dの場面20以上・台本303行・約4万2千コマ
 ai: Claude Code

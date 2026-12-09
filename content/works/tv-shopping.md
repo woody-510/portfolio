@@ -1,11 +1,11 @@
 ---
-title: テレビショッピング
+title: 【AI動画】テレビショッピング
 kind: 映像
 date: 2026-11
 dateNote: （11月15日〜16日）
 status: 完成（回廊シネマで公開）
 entrances: [design, ai, hand]
-summary: 社長とアシスタントが商品を紹介する、通販番組の形をとった約22分の3D動画。カメラの切り替え、実演、お客様の声、値段の表示、AIの声で歌うCMソングまで作った。
+summary: AIで作った3D動画。社長とアシスタントが商品を紹介する、通販番組の形をとった約22分の3D動画。カメラの切り替え、実演、お客様の声、値段の表示、AIの声で歌うCMソングまで作った。
 tech: Three.js（スタジオと人物）/ HTML・CSS（値段の表示とカラオケ）/ Python・WORLD（声に歌わせる仕組み）/ Playwright（書き出し）/ ffmpeg / AivisSpeech
 lines: 約2,700行（台本 約800行を含む）
 count: 約22分・CMソング8種類・話し手10役

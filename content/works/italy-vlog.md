@@ -1,11 +1,11 @@
 ---
-title: 初めてのイタリア 7泊9日（旅行vlog）
+title: 【AI動画】初めてのイタリア 7泊9日（旅行vlog）
 kind: 映像
 date: 2026-11
 dateNote: （11月30日〜12月1日）
 status: 完成（回廊シネマで公開）
 entrances: [design, ai]
-summary: 一人旅のYouTuberがローマ・フィレンツェ・ヴェネツィアを巡る、旅行vlogの形をとった約20分の3D動画。名所の紹介の場面だけ、Blenderで作り込んだ景色を使った。
+summary: AIで作った3D動画。一人旅のYouTuberがローマ・フィレンツェ・ヴェネツィアを巡る、旅行vlogの形をとった約20分の3D動画。名所の紹介の場面だけ、Blenderで作り込んだ景色を使った。
 tech: Blender（名所の景色）/ Three.js（人物と移動の場面）/ Python（台本・音・字幕）/ Node.js（書き出し）/ ffmpeg / AivisSpeech（読み上げの声）
 lines: 台本 734行・Blenderの名所づくり 1,458行・3Dの場面 約3,000行
 count: 約20分・Blenderで作った名所 7か所（コロッセオ、トレビの泉、サン・ピエトロ大聖堂、フィレンツェの街並み、ダビデ像、ヴェネツィアの大運河、サン・マルコ広場）
